@@ -9,6 +9,12 @@ Yok.
 
 ---
 
+### 2026-12-13 — README'ye mağaza rozeti
+**Ne:** README'nin başına Chrome Web Store indirme rozeti ve mağazadaki sürümü gösteren rozet eklendi.
+**Dosyalar:** README.md
+**Neden:** README yalnızca geliştirme kurulumunu anlatıyordu, mağazaya bağlantı yoktu.
+**Etkisi:** Rozet görseli 200 dönüyor, sürüm rozeti `v0.5.0` gösteriyor. Uzantı kodu değişmedi.
+
 ### 2026-12-03 — Notta markdown, aramaya odak ayarı
 **Ne:** Not widget'ı başlık (#, ##, ###), kalın, italik, üstü çizili, kod, madde, numaralı liste ve kutucuk (`- [ ]`) gösteriyor. Yazarken düz metin, odak çıkınca işlenmiş hâli görünüyor. Kutucuğa tıklamak onu işaretliyor. Ayarlar → Arama ve kısayollar'a "Sekme açılınca aramaya odaklan" eklendi, varsayılan kapalı.
 **Dosyalar:** src/lib/markdown.js (yeni), src/components/NoteWidget.vue, src/lib/settings.js, src/App.vue, src/components/SettingsPanel.vue, scripts/test-markdown.js (yeni), README.md

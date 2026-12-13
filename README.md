@@ -3,6 +3,10 @@
 Chrome yeni sekme eklentisi: her yeni sekmede alaturka saat, namaz
 vakitleri ve hicri takvim.
 
+[![Chrome Web Store'dan indirin](https://developer.chrome.com/static/docs/webstore/branding/image/iNEddTyWiMfLSwFD6qGq.png)](https://chromewebstore.google.com/detail/hknlkhdhepllicappjmgcliepnlljdcf/)
+
+[![Mağaza sürümü](https://img.shields.io/chrome-web-store/v/hknlkhdhepllicappjmgcliepnlljdcf?label=s%C3%BCr%C3%BCm)](https://chromewebstore.google.com/detail/hknlkhdhepllicappjmgcliepnlljdcf/)
+
 ## Kurulum (geliştirme)
 
 ```bash
