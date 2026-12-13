@@ -41,8 +41,23 @@ const search = ref(null)
 
 let timer = null
 
+/**
+ * Odak isteniyorsa sekme kendi adresine bir kez yönlendirilir
+ * (`#ara`). Yeni sekme sayfası olarak açılan belge odağı adres
+ * çubuğundan alamıyor; `tabs.update` ile yüklenen ise alıyor.
+ * `location` ile yönlendirmek yetmiyor, odak yine çubukta kalıyor.
+ */
+function stealFocus() {
+  if (!settings.focusSearch || location.hash === '#ara') return false
+  const tabs = globalThis.chrome?.tabs
+  if (!tabs?.update) return false
+  tabs.update({ url: chrome.runtime.getURL('index.html#ara') })
+  return true
+}
+
 onMounted(async () => {
   await loadSettings()
+  if (stealFocus()) return
   await ensureVakit(settings.city.plate)
   applyTheme()
   loadTopSites()

@@ -140,6 +140,14 @@ export const SLOTS = [
 const DEFAULTS = {
   city: { plate: '81', name: 'DÜZCE' },
   engine: 'google',
+  /**
+   * Sekme açılınca imleç arama kutusunda olsun. Chrome yeni sekmede
+   * odağı adres çubuğuna veriyor ve sayfa onu geri ALAMIYOR; tek yol
+   * sekmeyi eklentinin kendi adresine yeniden yönlendirmek (App.vue).
+   * Bedeli: adres çubuğunda eklenti adresi görünür, açılış bir tık
+   * gecikir. Bu yüzden isteğe bağlı ve kapalı başlar.
+   */
+  focusSearch: false,
   /** Widget yerleşimi: kolon → sıralı kimlik listesi. */
   layout: {
     sol: ['analog', 'takvim', 'vakit', 'hava'],

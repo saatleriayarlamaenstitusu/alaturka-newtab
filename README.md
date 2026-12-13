@@ -264,6 +264,17 @@ mağazaya gönderim.
   boydur ve kaydedilirse kullanıcının boyunu eziyor (`state.ready`
   beklenir); kayıtlı boyu UYGULAMAK da gözlemciyi tetikliyor, o tik
   sayılmaz (`selfSet`).
+- Not markdown okur (`lib/markdown.js`, kütüphanesiz): başlık, kalın,
+  italik, üstü çizili, kod, madde, numaralı liste, kutucuk. Yazarken düz
+  metin, odak çıkınca işlenmiş hâli. Kutucuk düzenlemeye geçmeden
+  işaretlenir, kaynaktaki satırı `data-line` ile bulur. Metin önce
+  kaçışlanır, HTML çalışmaz. Kutu gizlenir ama DOM'da kalır, boy
+  gözlemcisi ona bağlı. Sınama: `node scripts/test-markdown.js`.
+- **Aramaya odak** isteğe bağlıdır (`focusSearch`, kapalı). Chrome yeni
+  sekmede odağı adres çubuğuna veriyor, sayfa onu geri alamıyor;
+  açılışta sekme `tabs.update` ile kendi adresine (`#ara`) yönlendirilir.
+  Bedeli: adres çubuğunda eklenti adresi görünür ve açılış bir kez
+  yeniden yüklenir.
 
 ## Kısayol grupları
 

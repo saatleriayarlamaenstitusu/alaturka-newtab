@@ -431,6 +431,10 @@ function applyPending() {
             <label class="row"><span>Arama motoru</span>
               <Select v-model="settings.engine" :options="ENGINES.map(e => ({ value: e.id, label: e.label }))" label="Arama motoru" />
             </label>
+            <label class="row"><span>Sekme açılınca aramaya odaklan</span>
+              <Switch v-model="settings.focusSearch" label="Aramaya odaklan" />
+            </label>
+            <p v-if="settings.focusSearch" class="hint">Chrome odağı adres çubuğuna veriyor; geri almak için sekme yeniden yükleniyor ve adres çubuğunda eklentinin adresi görünüyor.</p>
             <label class="row"><span>Sık ziyaret edilenler listelensin</span>
               <Switch
                 :model-value="settings.shortcutMode === 'oto'"

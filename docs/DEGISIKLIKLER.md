@@ -9,6 +9,24 @@ Yok.
 
 ---
 
+### 2026-12-03 — Notta markdown, aramaya odak ayarı
+**Ne:** Not widget'ı başlık (#, ##, ###), kalın, italik, üstü çizili, kod, madde, numaralı liste ve kutucuk (`- [ ]`) gösteriyor. Yazarken düz metin, odak çıkınca işlenmiş hâli görünüyor. Kutucuğa tıklamak onu işaretliyor. Ayarlar → Arama ve kısayollar'a "Sekme açılınca aramaya odaklan" eklendi, varsayılan kapalı.
+**Dosyalar:** src/lib/markdown.js (yeni), src/components/NoteWidget.vue, src/lib/settings.js, src/App.vue, src/components/SettingsPanel.vue, scripts/test-markdown.js (yeni), README.md
+**Neden:** Not yapılacaklar listesi olarak kullanılıyor ve düz metinde neyin bittiği okunmuyordu. Kütüphane eklenmedi: istenen sözdizimi küçük, metin önce kaçışlandığı için yazılan HTML çalışmıyor. Odakta Chrome yeni sekmenin odağını adres çubuğuna veriyor; `focus()` çağrısı zaten vardı ama işe yaramıyordu. Sekmeyi `tabs.update` ile eklentinin kendi adresine yönlendirmek odağı sayfaya veriyor. Bunun bedeli adres çubuğunda eklenti adresinin görünmesi, bu yüzden ayar isteğe bağlı.
+**Etkisi:** `node scripts/test-markdown.js` geçiyor. Geliştirme sunucusunda kutucuğa tıklanınca kaynak `- [x]` oldu, başlığa tıklanınca düzenleme açıldı ve odak kutuya geçti. Derleme geçiyor. Odak yönlendirmesi gerçek Chrome'da denenmedi; geliştirme sunucusunda `chrome.tabs` yok.
+
+### 2026-12-01 — Hatırlatma yanlış vakti söylüyordu
+**Ne:** Bildirimde, hatırlatması çalan vakit yerine ondan sonraki vakit yazıyordu: ikindiye 15 dakika kala "Akşam vaktine 15 dakika" çıkıyordu.
+**Dosyalar:** public/background.js
+**Neden:** `fire()` vakti `moments()` ile yeniden buluyordu ve bu süzgeç yalnızca gelecekteki zamanları tutuyor. Alarm çaldığında o hatırlatmanın zamanı artık geçmişte kaldığı için elenip yerine sıradaki vakit seçiliyordu. Artık son 5 dakikaya da bakılıyor (`GRACE`). Alarm daha geç çalarsa eskimiş hatırlatma hiç gösterilmiyor.
+**Etkisi:** Sahte `chrome` nesnesiyle `fire()` çalıştırıldı. Eski kod "Akşam vaktine 15 dakika" verdi, yeni kod "İkindi vaktine 15 dakika". Uzantıyı yeniden yükleyince geçerli olur.
+
+### 2026-11-24 — Sürüm 0.5.0
+**Ne:** Manifest 0.5.0; etiket `v0.5.0` olacak.
+**Dosyalar:** public/manifest.json
+**Neden:** Mağazada zaten 0.4.0 yayında (mağaza sayfası HTML'inde üç yerde `0.4.0` ölçüldü); aynı sürümle yüklemeye izin vermiyor.
+**Etkisi:** Etiket ile manifest birebir eşleşmeli: `git tag v0.5.0`.
+
 ### 2026-11-24 — Sürüm 0.4.0 ve GitHub Release adımı
 **Ne:** Manifest sürümü 0.4.0. Etiket itilince akış artık GitHub Release de oluşturuyor (zip ekli), sonra mağazaya yükleyip yayına gönderiyor.
 **Dosyalar:** public/manifest.json, .github/workflows/magaza.yml, docs/magaza.md
